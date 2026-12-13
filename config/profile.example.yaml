@@ -1,0 +1,34 @@
+# Who owns the recordings. This file only describes the boundary between the
+# owner's personal life and their work. It is sent nowhere except into the
+# Bedrock classification prompt.
+#
+# Copy this file to config/profile.yaml (gitignored) and replace the placeholders.
+# The pipeline refuses to start if the profile is missing or invalid.
+
+owner:
+  name: "the owner"   # optional; used in the prompt-injection rule
+  role: "a software engineer at a consulting company"
+
+work:
+  employer: "ExampleCorp"
+  description: "employer, its customers, colleagues, deals, prices, internal projects, tickets, customer architectures or incidents, HR, work meetings or calls"
+  extra_rules:
+    - "Talking about technology for a CUSTOMER is work, not community."
+
+personal:
+  examples:
+    - "family"
+    - "friends"
+    - "partner"
+    - "health"
+    - "hobbies"
+    - "travel"
+    - "food"
+    - "personal purchases"
+    - "personal side projects"
+
+community:
+  enabled: true
+  description: "community activity done as an individual: user groups, conferences attended or spoken at as a community member, personal blog, talks, open source, meetups"
+
+output_language: "the language of the recording"

@@ -1,0 +1,11 @@
+[Unit]
+Description=Run bee-grokbot-export once a day
+
+[Timer]
+# Example schedule. Change the clock time and timezone to match TIMEZONE.
+OnCalendar=*-*-* 23:30:00 Europe/Rome
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

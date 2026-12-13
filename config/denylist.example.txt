@@ -1,0 +1,11 @@
+# One term or phrase per line. Matching is case-insensitive and whole-word
+# (whitespace inside a phrase matches any whitespace). Lines starting with #
+# are ignored.
+#
+# Copy this file to config/denylist.txt (gitignored) and replace the
+# placeholders with employer, client, and colleague names that must never
+# leave the machine. An empty file disables the denylist.
+
+EmployerName
+ClientA
+Colleague Name
