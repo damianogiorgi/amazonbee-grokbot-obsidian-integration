@@ -1,0 +1,17 @@
+region            = "eu-north-1"
+bucket_name       = "CHANGE-ME-bee-grokbot-export"
+export_prefix     = "personal-export/"
+expiration_days   = 1
+enable_versioning = false
+
+# Name (not ARN) of an existing IAM role to attach the pipeline policy to.
+# Empty string skips the attachment. The account ID is read from
+# data.aws_caller_identity and is never written in this file.
+ec2_role_name = ""
+
+bedrock_model_id             = "amazon.ergo-1.0"
+bedrock_inference_profile_id = "global.amazon.ergo-1.0"
+
+# Optional Amazon Bedrock project ID (proj_...), created out of band.
+# Empty string uses the account default project. Leave this blank.
+bedrock_project_id = ""

@@ -1,0 +1,33 @@
+[Unit]
+Description=Amazon Bee to Bedrock classification, then S3 webhook or local folder
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=beebot
+Group=beebot
+# The Bee CLI stores its login under $HOME/.bee. Keep HOME inside the state dir.
+Environment=HOME=/var/lib/bee-grokbot-export
+EnvironmentFile=/etc/bee-grokbot-export/bee-grokbot-export.env
+WorkingDirectory=/var/lib/bee-grokbot-export
+ExecStart=/opt/bee-grokbot-export/.venv/bin/bee-grokbot-export
+TimeoutStartSec=45min
+
+StateDirectory=bee-grokbot-export
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# SINK=local writes outside this path only if you add that directory here.
+# ProtectHome=true blocks a vault under /home. Prefer a path under the state
+# directory, or add it and set ProtectHome=read-only if the vault must live elsewhere.
+ReadWritePaths=/var/lib/bee-grokbot-export
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
