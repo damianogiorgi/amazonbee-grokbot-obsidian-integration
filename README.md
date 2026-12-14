@@ -6,6 +6,8 @@ The default path uploads each approved note to a private S3 bucket (SSE-S3) and 
 
 Classification still calls Amazon Bedrock. The local sink removes the object store and the webhook, not the classifier. The model decides a category. Python then enforces the rules below, including when the model is wrong or the transcript tries to instruct it.
 
+The story behind this project, why I built it and how I use it, is in the article [Amazon Bee to Obsidian: Keeping Work Out of My Vault](https://damianogiorgi.it/articles/2026/12/amazon-bee-obsidian/) on my blog Bass and Bytes.
+
 ## Architecture
 
 ```mermaid
